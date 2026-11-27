@@ -1,0 +1,122 @@
+/* The book: three templates share one structure. Pages always stay "paper",
+   even in dark mode, because they are the artifact readers receive. */
+
+.book {
+  --bk-display-style: normal;
+  --bk-display-weight: 400;
+  --pg-bg: #FFFAF2; --pg-ink: #1E1813; --pg-sub: #5E4B3C; --pg-muted: #9A8875;
+  --pg-accent: #D4F25A; --pg-soft: #F3EADB; --pg-rule: #E3D7C4; --pg-head: #1E1813; --pg-line: #1E1813;
+  font-family: var(--bk-body, var(--font-ui));
+  color: var(--pg-ink);
+}
+.book[data-template="riso"] {
+  --pg-bg: #F7FBFB; --pg-soft: #D9EAEB; --pg-accent: #8FBDBF; --pg-rule: #CFE1E2; --pg-head: #1E1813; --pg-sub: #3A4A4B;
+}
+.book[data-template="kraft"] {
+  --pg-bg: #F6EEE1; --pg-soft: #E9DBC4; --pg-accent: #CDB08C; --pg-rule: #DCCAB0; --pg-head: #5C3F2B; --pg-sub: #6B5442; --pg-line: #5C3F2B;
+}
+
+/* ---- blocks ---- */
+.bk-num { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--pg-sub); }
+.bk-h2 { font-family: var(--bk-display, var(--font-editorial)); font-weight: var(--bk-display-weight); font-style: var(--bk-display-style); font-size: 34px; line-height: 1.02; letter-spacing: -0.3px; color: var(--pg-head); margin: 10px 0 10px; text-wrap: balance; }
+.bk-summary { font-family: var(--bk-display, var(--font-editorial)); font-style: italic; font-size: 17px; line-height: 1.3; color: var(--pg-sub); }
+.bk-body { font-size: 13.5px; line-height: 1.62; display: flex; flex-direction: column; gap: 12px; }
+.bk-p { margin: 0; }
+.bk-h3 { font-family: var(--bk-body, var(--font-ui)); font-weight: 600; font-size: 13.5px; letter-spacing: .01em; margin: 6px 0 -4px; color: var(--pg-head); }
+.bk-quote { margin: 6px 0; padding: 4px 0 4px 16px; border-left: 3px solid var(--pg-accent); font-family: var(--bk-display, var(--font-editorial)); font-style: italic; font-size: 21px; line-height: 1.2; color: var(--pg-head); }
+.bk-tip { background: var(--pg-soft); border-radius: 6px; padding: 12px 14px; font-size: 13px; }
+.bk-tip p { margin: 0; }
+.bk-list, .bk-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.bk-list li { position: relative; padding-left: 18px; }
+.bk-list li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--pg-accent); box-shadow: 1px 1px 0 var(--pg-line); }
+.bk-steps { counter-reset: s; }
+.bk-steps li { counter-increment: s; position: relative; padding-left: 30px; }
+.bk-steps li::before { content: counter(s); position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--pg-accent); color: #1E1813; font-family: var(--font-mono); font-size: 10.5px; display: grid; place-items: center; }
+.bk-journal { border: 1px solid var(--pg-rule); border-radius: 6px; padding: 12px 14px 6px; }
+.bk-journal-label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--pg-sub); margin-bottom: 4px; }
+.bk-line { display: block; height: 24px; border-bottom: 1px solid var(--pg-rule); }
+
+.layout-airy.bk-body { font-size: 15px; line-height: 1.7; gap: 16px; }
+.layout-airy .bk-quote { font-size: 24px; }
+
+/* ---- opener ---- */
+.bk-opener { display: flex; flex-direction: column; height: 100%; }
+.bk-opener-art { flex: 1; display: grid; place-items: center; padding: 18px 0 6px; }
+.bk-motif { overflow: visible; }
+.bk-motif-line { fill: none; stroke: var(--pg-line); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.bk-motif-second { fill: none; stroke: var(--pg-accent); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.bk-bigquote { font-family: var(--bk-display, var(--font-editorial)); font-style: italic; font-size: 30px; line-height: 1.12; color: var(--pg-head); text-align: left; padding: 14px 0 14px 18px; border-left: 4px solid var(--pg-accent); text-wrap: balance; }
+.layout-airy .bk-h2 { font-size: 40px; }
+
+/* ---- contents / about ---- */
+.bk-contents ol { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; counter-reset: c; }
+.bk-contents li { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; }
+.bk-contents li::before { counter-increment: c; content: counter(c, decimal-leading-zero); font-family: var(--font-mono); font-size: 10.5px; color: var(--pg-muted); width: 20px; }
+.bk-dots { flex: 1; border-bottom: 1px dotted var(--pg-rule); transform: translateY(-3px); }
+.bk-pg { font-family: var(--font-mono); font-size: 11px; color: var(--pg-sub); min-width: 14px; text-align: right; }
+.bk-about { display: flex; flex-direction: column; gap: 10px; padding-top: 30px; }
+.bk-about .bk-h2 { margin: 0 0 6px; }
+
+/* ---- fixed pages (export, PDF) ---- */
+.page { width: 420px; height: 594px; background: var(--pg-bg); color: var(--pg-ink); position: relative; overflow: hidden; flex: none; }
+.page-inner { position: absolute; left: 42px; right: 42px; top: 52px; bottom: 46px; overflow: hidden; }
+.page-running { position: absolute; top: 22px; left: 42px; right: 42px; font-family: var(--font-mono); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--pg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.page-no { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: 10px; color: var(--pg-muted); }
+.page-cover .page-no, .page-cover .page-running { display: none; }
+.page-cover > div { border-radius: 0 !important; }
+.page-opener .page-inner { top: 64px; }
+.page-opener { background: linear-gradient(var(--pg-bg), var(--pg-bg)) padding-box; }
+.measure-host, .render-host { position: fixed; left: -10000px; top: 0; pointer-events: none; }
+.render-host { display: flex; flex-direction: column; gap: 0; }
+
+/* ---- editor spread ---- */
+.spread { display: grid; grid-template-columns: 1fr 1fr; background: var(--pg-bg); border-radius: 4px; box-shadow: var(--elevation-3), 0 0 0 1px rgba(30, 24, 19, .06); min-height: 540px; position: relative; }
+.spread::after { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 30px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(30, 24, 19, .06) 48%, rgba(30, 24, 19, .1) 50%, rgba(30, 24, 19, .06) 52%, transparent); pointer-events: none; }
+.page-ed { padding: 48px 44px 44px; min-width: 0; }
+.page-ed.left .bk-opener { min-height: 440px; }
+.is-editable { outline: none; border-radius: 3px; transition: background var(--dur-fast), box-shadow var(--dur-fast); cursor: text; }
+.is-editable:hover { box-shadow: 0 0 0 4px rgba(212, 242, 90, .35); background: rgba(212, 242, 90, .18); }
+.is-editable:focus { box-shadow: 0 0 0 4px var(--pg-accent); background: rgba(212, 242, 90, .16); }
+
+
+/* Design tab: type pairing, text size, illustrations */
+.book[data-type="bookish"] .bk-body, .book[data-type="bookish"] .bk-contents li { font-family: var(--font-editorial); font-size: 15.5px; line-height: 1.5; }
+.book[data-type="bookish"] .bk-h3 { font-family: var(--font-editorial); font-size: 18px; font-weight: 400; font-style: italic; }
+.book[data-type="modern"] .bk-h2, .book[data-type="modern"] .bk-quote, .book[data-type="modern"] .bk-bigquote, .book[data-type="modern"] .bk-summary { font-family: var(--font-ui); font-style: normal; font-weight: 500; letter-spacing: -0.6px; }
+.book[data-type="modern"] .bk-h2 { font-size: 30px; line-height: 1.08; }
+.book[data-type="modern"] .bk-quote { font-size: 18px; line-height: 1.35; }
+.book[data-type="modern"] .bk-bigquote { font-size: 24px; line-height: 1.2; }
+.book[data-type="modern"] .bk-summary { font-size: 14px; font-weight: 400; letter-spacing: 0; }
+.book[data-size="s"] .bk-body { font-size: 12.5px; }
+.book[data-size="l"] .bk-body { font-size: 15px; line-height: 1.66; }
+.book[data-type="bookish"][data-size="s"] .bk-body { font-size: 14px; }
+.book[data-type="bookish"][data-size="l"] .bk-body { font-size: 17px; }
+.book[data-illus="off"] .bk-opener-art .bk-motif { display: none; }
+
+/* Styled books: display face sizing tweaks per family */
+.book[data-type="styled"] .bk-h2 { font-size: 32px; }
+.book[data-type="styled"] .bk-quote, .book[data-type="styled"] .bk-bigquote { font-style: var(--bk-display-style); }
+
+/* Placeholders for empty editable text */
+.is-editable:empty::before { content: attr(data-placeholder); color: var(--pg-muted); opacity: .8; pointer-events: none; }
+
+/* Page templates */
+.bk-figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.bk-image { position: relative; height: 330px; border-radius: 4px; background: var(--pg-soft); display: grid; place-items: center; overflow: hidden; }
+.bk-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bk-image-btn { position: absolute; bottom: 12px; right: 12px; height: 30px; padding: 0 12px; border-radius: 999px; border: 0; background: rgba(30, 24, 19, .82); color: #FFFAF2; font: 500 12.5px var(--font-ui); opacity: 0; transition: opacity var(--dur-fast); }
+.bk-image:hover .bk-image-btn, .bk-image-btn:focus-visible { opacity: 1; }
+.bk-figure figcaption { font-size: 12px; color: var(--pg-sub); font-style: italic; }
+.bk-pagequote { margin: 0; min-height: 420px; display: flex; align-items: center; padding: 0 6px 0 18px; border-left: 4px solid var(--pg-accent); }
+.bk-pagequote p { font-family: var(--bk-display, var(--font-editorial)); font-style: italic; font-size: 34px; line-height: 1.12; color: var(--pg-head); margin: 0; }
+.bk-checklist ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.bk-checklist li { display: flex; gap: 10px; align-items: flex-start; }
+.bk-box { width: 14px; height: 14px; border: 1.5px solid var(--pg-ink); border-radius: 3px; flex: none; margin-top: 4px; box-shadow: 2px 2px 0 var(--pg-accent); }
+.bk-checklist li > span:last-child { flex: 1; }
+.bk-questions { display: flex; flex-direction: column; gap: 22px; }
+.bk-q-text { font-weight: 600; margin: 0 0 6px; }
+.bk-week { display: flex; flex-direction: column; gap: 6px; }
+.bk-week .bk-h3 { margin-bottom: 8px; }
+.bk-day { display: flex; align-items: flex-end; gap: 10px; }
+.bk-day-name { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--pg-sub); width: 78px; padding-bottom: 4px; }
+.bk-day .bk-line { flex: 1; height: 34px; }

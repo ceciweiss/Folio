@@ -1,0 +1,119 @@
+/* Folio DS v0.2 — "Pen & Riso × Kraft Pen"
+   Mirrors the Figma variables (Primitives → Color [Light/Dark] → Spacing/Radius/Stroke/Motion).
+   Components only use semantic tokens, never primitives. */
+
+:root {
+  /* ---------- Primitives ---------- */
+  --cardboard-100: #EFE6D8; --cardboard-200: #E3D7C4; --cardboard-300: #D3C4AC;
+  --cream-50: #FFFAF2; --cream-100: #F3EADB; --white: #FFFFFF;
+  --ink-900: #1E1813; --ink-800: #2B231C; --ink-700: #3A3027;
+  --brown-600: #5E4B3C; --brown-500: #76624F; --brown-400: #9A8875; --brown-300: #BCAD97;
+  --kraft-700: #5C3F2B; --kraft-500: #8A6446;
+  --fluo-400: #D4F25A; --fluo-200: #ECF9B8;
+  --aqua-200: #D9EAEB; --aqua-500: #8FBDBF;
+  --amber-700: #7A4F00; --amber-600: #9A6A00; --amber-300: #E6B85A; --amber-100: #F6E9C8; --amber-950: #33260B;
+  --red-700: #9E2F1C; --red-600: #B5402B; --red-300: #F0907A; --red-100: #F6DDD4; --red-950: #3A1912;
+  --green-700: #3E6B2E; --green-300: #A9D18E;
+  --night-950: #14100C; --night-900: #1B1511; --night-850: #231C16; --night-800: #2E251D;
+  --night-700: #3D3228; --night-600: #5A4B3E; --night-500: #86755F;
+
+  /* ---------- Semantic · Light ---------- */
+  --bg-canvas: var(--cardboard-100);
+  --bg-surface: var(--cream-50);
+  --bg-raised: var(--white);
+  --bg-sunken: var(--cardboard-200);
+  --bg-inverse: var(--ink-900);
+  --text-primary: var(--ink-900);
+  --text-secondary: var(--brown-600);
+  --text-muted: var(--brown-500);
+  --text-inverse: var(--cream-50);
+  --border-subtle: var(--cardboard-200);
+  --border-strong: var(--brown-500);
+  --action-primary: var(--ink-900);
+  --action-primary-hover: var(--ink-700);
+  --action-on-primary: var(--cream-50);
+  --action-secondary: var(--cardboard-200);
+  --action-secondary-hover: var(--cardboard-300);
+  --action-on-secondary: var(--ink-900);
+  --action-disabled: var(--cardboard-200);
+  --action-on-disabled: var(--brown-400);
+  --selected-bg: var(--fluo-400);
+  --selected-text: var(--ink-900);
+  --accent-second-ink: var(--fluo-400);
+  --accent-second-ink-soft: var(--fluo-200);
+  --accent-illustration: var(--aqua-200);
+  --accent-kraft: var(--kraft-700);
+  --illustration-line: var(--ink-900);
+  --safeguard-bg: var(--amber-100);
+  --safeguard-border: var(--amber-600);
+  --safeguard-text: var(--amber-700);
+  --error-bg: var(--red-100);
+  --error-border: var(--red-600);
+  --error-text: var(--red-700);
+  --success-text: var(--green-700);
+  --focus-ring: var(--ink-900);
+  --overlay-scrim: rgba(30, 24, 19, 0.45);
+
+  /* ---------- Type ---------- */
+  --font-editorial: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-ui: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-0-5: 2px; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+  --space-16: 64px; --space-20: 80px; --space-24: 96px; --space-32: 128px;
+
+  /* ---------- Radius ---------- */
+  --radius-xs: 2px; --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-xl: 24px; --radius-pill: 999px;
+
+  /* ---------- Stroke ---------- */
+  --stroke-hairline: 1px; --stroke-strong: 2px; --stroke-focus: 2px;
+
+  /* ---------- Effects ---------- */
+  --elevation-1: 0 1px 2px rgba(30, 24, 19, .06), 0 1px 1px rgba(30, 24, 19, .04);
+  --elevation-2: 0 4px 12px rgba(30, 24, 19, .08);
+  --elevation-3: 0 12px 32px rgba(30, 24, 19, .10);
+  --focus: 0 0 0 2px var(--cream-50), 0 0 0 4px var(--ink-900);
+
+  /* ---------- Motion ---------- */
+  --dur-fast: 150ms; --dur-base: 240ms; --dur-slow: 400ms; --dur-draw: 1000ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- Semantic · Dark ---------- */
+[data-theme="dark"] {
+  --bg-canvas: var(--night-950);
+  --bg-surface: var(--night-900);
+  --bg-raised: var(--night-850);
+  --bg-sunken: var(--night-800);
+  --bg-inverse: var(--cream-100);
+  --text-primary: var(--cream-100);
+  --text-secondary: var(--brown-300);
+  --text-muted: var(--brown-400);
+  --text-inverse: var(--ink-900);
+  --border-subtle: var(--night-700);
+  --border-strong: var(--night-500);
+  --action-primary: var(--cream-100);
+  --action-primary-hover: var(--cardboard-200);
+  --action-on-primary: var(--ink-900);
+  --action-secondary: var(--night-800);
+  --action-secondary-hover: var(--night-700);
+  --action-on-secondary: var(--cream-100);
+  --action-disabled: var(--night-800);
+  --action-on-disabled: var(--night-500);
+  --accent-illustration: var(--aqua-500);
+  --accent-kraft: var(--kraft-500);
+  --accent-second-ink-soft: #3A4416;
+  --illustration-line: var(--cream-100);
+  --safeguard-bg: var(--amber-950);
+  --safeguard-border: var(--amber-300);
+  --safeguard-text: var(--amber-300);
+  --error-bg: var(--red-950);
+  --error-border: var(--red-300);
+  --error-text: var(--red-300);
+  --success-text: var(--green-300);
+  --focus-ring: var(--fluo-400);
+  --overlay-scrim: rgba(0, 0, 0, 0.6);
+  --focus: 0 0 0 2px var(--night-950), 0 0 0 4px var(--fluo-400);
+}
