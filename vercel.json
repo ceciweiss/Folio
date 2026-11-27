@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "echo \"prebuilt prototype, nothing to install\"",
+  "buildCommand": "echo \"prebuilt prototype, nothing to build\"",
+  "outputDirectory": "prototype"
+}

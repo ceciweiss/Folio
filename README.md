@@ -1,5 +1,8 @@
 # Folio — an AI ebook creator for creators with a community
 
+> **Live prototype and versions.** Vercel serves `prototype/index.html`: the final, single-file build of the prototype (27 Nov 2026). The `src/` folder is the latest exported source snapshot, from earlier the same day. It does not yet include the last polish pass: the "Your book is ready" moment, the reworked Design panel (theme dropdown, Shuffle theme, Remove design), the reviewer panel in the header and the neutral interface palette. Run the source locally with `npm install` and `npm run dev`.
+
+
 Folio is a desktop web prototype that takes a first-time creator from a rough idea to a designed ebook they can share. It was built for the Contrast "Product Design Builder" home assignment.
 
 The AI is simulated, as the brief allows. Every "AI" decision is a readable rule in `src/content/`, so the experience is deterministic and every state can be reviewed.
@@ -59,8 +62,10 @@ npm run build:single # one self-contained index.html in dist-single/
 ## Deploy to Vercel
 
 1. Push this folder to a GitHub repository.
-2. In Vercel, select **Add New → Project** and import the repository. The Vite preset is detected automatically: the build command is `npm run build` and the output directory is `dist`.
+2. In Vercel, select **Add New → Project** and import the repository. `vercel.json` tells Vercel to publish the prebuilt `prototype/` folder as is, with no install or build step.
 3. Deploy. Routing is hash-based (`#/editor`), so no rewrites are needed.
+
+To deploy the source build instead, delete `vercel.json`: Vercel then detects Vite, runs `npm run build` and publishes `dist`.
 
 ## Structure
 
